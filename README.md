@@ -36,6 +36,15 @@ const findings = checkRepo(manifest, createNodeFs("."));
 process.stdout.write(formatFindings(findings, "text"));
 ```
 
+## Command line
+
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js --root ../your-project
+```
+
 ## API
 
 | Export | Signature | Description |
@@ -54,7 +63,7 @@ Finding codes: DOC001 required file missing; DOC002 required heading missing; DO
 
 Limits: collection stops at 1000 findings, then one DOC008 finding is appended. Paths must be relative POSIX paths without `..`, backslashes or drive letters. Headings match by whole-text equality after trim and case folding. Fenced code blocks are skipped for headings and links. Links are checked only when `checkLinks` is true; http, https, mailto and `#`-only links are ignored.
 
-Command line: `src/cli.ts` exports `run(argv, io)`, which accepts `--root DIR`, `--manifest FILE` (default `docs-manifest.json`) and `--format text|github`. It returns 0 when clean, 1 with findings, and 2 on usage, IO or parse errors. No binary is declared in `package.json`, and `run` is not re-exported from the package entry point.
+Command line: `node dist/bin.js` (built with `npm ci && npm run build` in a clone) accepts `--root DIR`, `--manifest FILE` (default `docs-manifest.json`) and `--format text|github`. It returns 0 when clean, 1 with findings, and 2 on usage, IO or parse errors. The `bin` field of `package.json` points at `dist/bin.js`. `run` is not re-exported from the package entry point.
 
 ## Why not markdownlint
 
